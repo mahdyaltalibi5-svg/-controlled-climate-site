@@ -488,7 +488,7 @@ def lead_form(name="quote", heading="Request service", sub=None, service_default
 <input class="vh" id="{name}-hp" name="company" type="text" tabindex="-1" autocomplete="off">
 <button class="btn btn--call btn--wide" type="submit">Request a callback</button>
 <div class="form-note" role="status" aria-live="polite"></div>
-<p class="qform__fine">Or call <a href="tel:{TEL}" data-loc="form_fine" data-phone="href" style="color:var(--ember);font-weight:600"><span data-phone="display">{PHONE}</span></a> — someone picks up during business hours.</p>
+<p class="qform__fine">Or call <a href="tel:{TEL}" data-loc="form_fine" data-phone="href" style="color:var(--ember);font-weight:600"><span data-phone="display">{PHONE}</span></a> — we answer 24/7.</p>
 </form>"""
 
 
@@ -574,6 +574,7 @@ def page(*, path, title, description, body, schema=None, og_image="og-card.jpg",
 <link rel="stylesheet" href="/assets/css/home-cinema.css?v={ASSET_VERSION}">
 <link rel="stylesheet" href="/assets/css/architecture.css?v={ASSET_VERSION}">
 <link rel="stylesheet" href="/assets/css/travel-scroll.css?v={ASSET_VERSION}">
+<link rel="stylesheet" href="/assets/css/elevate.css?v={ASSET_VERSION}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 {analytics_head()}
@@ -592,12 +593,12 @@ def page(*, path, title, description, body, schema=None, og_image="og-card.jpg",
 {callbar()}
 <script src="/assets/js/site.js?v={ASSET_VERSION}" defer></script>
 
-<script src="/assets/js/premium.js?v={ASSET_VERSION}" defer></script>
 
+<script src="/assets/js/premium.js?v={ASSET_VERSION}" defer></script>
 <script src="/assets/js/experience.js?v={ASSET_VERSION}" defer></script>
 <script src="/assets/js/travel-scroll.js?v={ASSET_VERSION}" defer></script>
-
 <script src="/assets/js/call-float.js?v={ASSET_VERSION}" defer></script>
+
 </body>
 </html>"""
 

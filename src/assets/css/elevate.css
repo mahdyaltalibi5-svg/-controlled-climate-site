@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Elevate pass — loaded last.
+   1. Hero: clearer opener + trust row
+   2. Interior pages: dark page-head band that matches the homepage
+   3. Grids: no orphaned last card
+   4. Legibility: card copy and small type
+   ========================================================================== */
+
+:root {
+  --ev-night: #0b171d;
+  --ev-night-2: #102029;
+  --ev-mint: #9cece0;
+  --ev-copper: #e4c5a2;
+  --ev-ember: #e96830;
+  --ev-muted: #b6c6ca;
+}
+
+/* --- 1. hero ------------------------------------------------------------- */
+.cc-inspection__intro { max-width: 440px; }
+.cc-inspection__intro h1 em { font-style: normal; color: var(--ev-copper); }
+.cc-inspection__intro p { max-width: 360px; }
+.cc-inspection__primary { font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+
+.cc-trust {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid rgba(255,255,255,.16);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: .74rem;
+  line-height: 1.3;
+  color: #eef4f5;
+  text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 2px 14px rgba(0,0,0,.55);
+}
+.cc-trust li { display: flex; align-items: center; gap: 6px; }
+.cc-trust strong { color: #fff; font-weight: 750; }
+.cc-trust__stars { color: #f5b544; letter-spacing: 1px; font-size: .8rem; }
+
+@media (max-width: 760px) {
+  .cc-trust { gap: 6px 14px; font-size: .7rem; margin-top: 16px; padding-top: 12px; }
+  .cc-trust li:last-child { display: none; }
+}
+
+/* --- 2. interior page heads --------------------------------------------- */
+.page--inner main > .wrap:first-child {
+  max-width: none;
+  background: var(--ev-night);
+  padding-inline: max(var(--gut), calc((100vw - var(--wrap)) / 2 + var(--gut)));
+}
+.page--inner main > .wrap:first-child .crumbs {
+  background: transparent;
+  color: rgba(214,228,231,.6);
+  font-size: .62rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding-top: 22px;
+  margin: 0;
+}
+.page--inner .crumbs a { color: rgba(214,228,231,.72); }
+.page--inner .crumbs a:hover { color: var(--ev-mint); }
+.page--inner .crumbs [aria-current] { color: #fff; }
+
+.page--inner .phead {
+  position: relative;
+  background:
+    radial-gradient(ellipse 60% 90% at 88% 0%, rgba(233,104,48,.16), transparent 60%),
+    radial-gradient(ellipse 50% 80% at 0% 100%, rgba(77,200,190,.10), transparent 62%),
+    linear-gradient(180deg, var(--ev-night), var(--ev-night-2));
+  color: #fff;
+  padding-block: clamp(36px, 5vw, 64px) clamp(52px, 6.5vw, 92px);
+  overflow: hidden;
+}
+.page--inner .phead h1 {
+  color: #fff;
+  letter-spacing: -.045em;
+  max-width: 16ch;
+}
+.page--inner .phead .lede { color: var(--ev-muted); }
+.page--inner .phead .eyebrow { color: var(--ev-mint); }
+.page--inner .phead .plate {
+  background: rgba(255,255,255,.06);
+  border-color: rgba(255,255,255,.16);
+  color: #d7e3e6;
+}
+.page--inner .phead .plate::before,
+.page--inner .phead .plate::after { background: rgba(255,255,255,.16); }
+.page--inner .phead .btn--ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255,255,255,.42);
+}
+.page--inner .phead .btn--ghost:hover { background: rgba(255,255,255,.1); border-color: #fff; color: #fff; }
+.page--inner .phead .banner {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08);
+}
+/* the light seam under the old light head reads as a stray rule on dark */
+.page--inner .phead + .seam { display: none; }
+
+/* sticky header on interior pages went translucent white under white text */
+.page--inner .hdr.is-stuck {
+  background: rgba(8,17,22,.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 14px 40px rgba(0,0,0,.22);
+}
+.page--inner .hdr.is-stuck::after { opacity: 0; }
+
+/* --- 3. grids: a lone last service/area card becomes a full-width row ---- */
+@media (min-width: 900px) {
+  .grid--3 > .card:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+    align-items: center;
+    column-gap: clamp(24px, 3vw, 48px);
+    min-height: 0;
+    padding-block: 30px;
+  }
+  .grid--3 > .card:last-child:nth-child(3n + 1) .card__tag { grid-column: 1 / -1; }
+  .grid--3 > .card:last-child:nth-child(3n + 1) h3 { margin: 0; }
+  .grid--3 > .card:last-child:nth-child(3n + 1) p { max-width: 62ch; }
+  .grid--3 > .card:last-child:nth-child(3n + 1) .card__more { margin-top: 0; white-space: nowrap; }
+  .grid--3 > .card:last-child:nth-child(3n + 2) { grid-column: span 2; }
+}
+
+/* --- 4. legibility ------------------------------------------------------- */
+.card p { font-size: .98rem; line-height: 1.6; }
+.page--home main > .section .card p { color: #c2d0d3; }
+.step p { font-size: 1rem; }
+.lede { line-height: 1.55; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-trust { transition: none; }
+}

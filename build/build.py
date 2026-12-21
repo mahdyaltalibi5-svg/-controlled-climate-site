@@ -148,12 +148,17 @@ def build_home():
     
     <div class="cc-inspection__intro">
       <span class="cc-inspection__eyebrow">CONTROLLED CLIMATE HEATING &amp; AIR</span>
-      <h1>Now the<br>other half.</h1>
-      <p>Your heat pump or AC lives outside all year. Here’s what expert care looks like.</p>
+      <h1>Comfort,<br><em>controlled.</em></h1>
+      <p>Furnace, AC and ductwork for Taylorsville and the Salt Lake Valley. Open 24/7, and a real person answers.</p>
       <div class="cc-inspection__actions">
-        {T.call_btn('cinematic-hero','cc-inspection__primary','Call Andrew’s team')}
+        {T.call_btn('cinematic-hero','cc-inspection__primary','Call ' + BIZ['phone_display'])}
         <a class="cc-inspection__secondary" href="/contact/">Request service</a>
       </div>
+      <ul class="cc-trust" aria-label="Why homeowners choose Controlled Climate">
+        <li><span class="cc-trust__stars" aria-hidden="true">★★★★★</span><strong>{BIZ['rating']}</strong> · {BIZ['review_count']} Google reviews</li>
+        <li><strong>24/7</strong> heating &amp; cooling</li>
+        <li><strong>Owner-led</strong> · licensed &amp; insured</li>
+      </ul>
     </div>
     <div class="cc-inspection__tech cc-inspection__tech--one"><span>01 / AIRFLOW</span><strong>Fan &amp; motor</strong><small>Every part has a purpose.</small></div>
     <div class="cc-inspection__tech cc-inspection__tech--two"><span>02 / HEAT EXCHANGE</span><strong>Condenser coil</strong><small>Inside the system.</small></div>
@@ -377,12 +382,14 @@ def build_services_hub():
     cards = "".join(f"""<a class="card card--{s['temp']} rv" href="/services/{s['slug']}/">
 <h3>{s['name']}</h3><p>{s['lede']}</p><span class="card__more">See details</span></a>""" for s in SERVICES)
     body = f"""{T.crumbs([("Home", "/"), ("Services", "/services/")])}
-<section class="section section--tight"><div class="wrap">
+<section class="phead"><div class="wrap">
 <p class="eyebrow">Services</p>
 <h1>What we work on</h1>
 <p class="lede mt-s">Residential heating and cooling across Salt Lake County, plus new
 construction ductwork and custom sheet metal. Repairs on every major brand.</p>
-<div class="grid grid--3 mt-l">{cards}</div>
+</div></section>
+<section class="section section--tight"><div class="wrap">
+<div class="grid grid--3">{cards}</div>
 </div></section>
 {T.cta_band()}"""
     write("services", T.page(
@@ -465,12 +472,14 @@ def build_areas_hub():
                     for l in LOCATIONS)
     extra = "".join(f"<li><span>{c}</span></li>" for c in ALSO_SERVED)
     body = f"""{T.crumbs([("Home", "/"), ("Service areas", "/service-areas/")])}
-<section class="section section--tight"><div class="wrap">
+<section class="phead"><div class="wrap">
 <p class="eyebrow">Service area</p>
 <h1>Where we work</h1>
 <p class="lede mt-s">We're based in {BIZ['city']} and cover Salt Lake County. If you're on
 this list, you're in our normal service radius — no travel surcharge.</p>
-<div class="grid grid--3 mt-l">{cards}</div>
+</div></section>
+<section class="section section--tight"><div class="wrap">
+<div class="grid grid--3">{cards}</div>
 <h2 class="mt-l mb-m" style="font-size:1.3rem">Also serving</h2>
 <ul class="chips">{extra}</ul>
 </div></section>
@@ -600,12 +609,14 @@ def build_reviews():
               '<!-- Paste the Google Business Profile link into BIZ["google_profile"] to enable this button -->')
 
     body = f"""{T.crumbs([("Home", "/"), ("Reviews", "/reviews/")])}
-<section class="section section--tight"><div class="wrap">
+<section class="phead"><div class="wrap">
 <p class="eyebrow">Reviews</p>
 <h1>{BIZ['rating']} stars, {BIZ['review_count']} reviews</h1>
 <p class="lede mt-s">Customers call for speed, clarity, and work that holds up. Controlled
 Climate is built around those three promises on every repair, replacement, and rough-in.</p>
-<div class="mt-l">{flag}</div>
+</div></section>
+<section class="section section--tight"><div class="wrap">
+<div>{flag}</div>
 <div class="grid grid--2">{revs}</div>
 <p class="mt-l">{gplink}</p>
 </div></section>
@@ -683,27 +694,29 @@ job without verifying the system under load.</p></div>
 
 
 def build_contact():
+    all_day = all(o == "00:00" and c == "23:59" for _, o, c in HOURS)
+    hours_rows = [("Every day", "00:00", "23:59")] if all_day else HOURS
     hrs = "".join(
         f'<tr><td style="padding:7px 22px 7px 0;font-family:var(--mono);font-size:.78rem;letter-spacing:0;text-transform:uppercase;color:var(--steel)">{d}</td>'
-        f'<td style="padding:7px 0;font-family:var(--mono);font-size:.9rem;color:var(--ink)">{T._h(o) + "–" + T._h(c) if o else "Closed"}</td></tr>'
-        for d, o, c in HOURS)
+        f'<td style="padding:7px 0;font-family:var(--mono);font-size:.9rem;color:var(--ink)">{("Open 24 hours" if (o, c) == ("00:00", "23:59") else T._h(o) + "–" + T._h(c)) if o else "Closed"}</td></tr>'
+        for d, o, c in hours_rows)
     areas = "".join(f'<li><a href="/service-areas/{l["slug"]}/">{l["name"]}</a></li>' for l in LOCATIONS)
 
     body = f"""{T.crumbs([("Home", "/"), ("Contact", "/contact/")])}
-<section class="section section--tight"><div class="wrap">
+<section class="phead"><div class="wrap">
 <p class="eyebrow">Contact</p>
-<div class="phead__grid" style="align-items:start">
-<div>
 <h1>Get on the schedule</h1>
-<p class="lede mt-s">Fastest route is the phone — someone picks up during business hours.
-If it's after hours, the form gets you into the callback queue.</p>
-
+<p class="lede mt-s">Fastest route is the phone. We're open 24/7, so someone picks up day or
+night. Prefer not to call? The form puts you in the callback queue.</p>
 <div class="mt-l" style="display:flex;flex-wrap:wrap;gap:12px">
 {T.call_btn('contact', 'btn btn--call', f'Call {BIZ["phone_display"]}')}
 <a class="btn btn--ghost" href="sms:{BIZ['phone_e164']}" data-loc="contact">Text us a photo</a>
 </div>
-
-<h2 class="mt-l" style="font-size:1.25rem">Hours</h2>
+</div></section>
+<section class="section section--tight"><div class="wrap">
+<div class="phead__grid" style="align-items:start">
+<div>
+<h2 style="font-size:1.25rem">Hours</h2>
 <table style="border-collapse:collapse;margin-top:8px">{hrs}</table>
 <p class="mt-s" style="font-size:.9rem;color:var(--steel)">{EMERGENCY_LINE}</p>
 
