@@ -18,6 +18,7 @@ from config import (BIZ, HOURS, SERVICES, LOCATIONS, ALSO_SERVED, GALLERY,
                     REVIEWS, REVIEWS_ARE_PLACEHOLDER, PROOF_POINTS, HOME_FAQS,
                     EMERGENCY_LINE)
 import templates as T
+import home_v2
 
 # ---------------------------------------------------------------------------
 # Reviews: prefer live Google data (build/reviews.json, written by reviews.py).
@@ -210,148 +211,7 @@ def build_home():
    CALL NOW <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
  </a>
 </aside>
-<section class="intent" id="cc-problems">
-<div class="wrap intent__in">
-<div class="intent__head">
-<p class="eyebrow rv">Start here</p>
-<h2 class="rv-mask"><span>Pick the problem. Get the right next step.</span></h2>
-</div>
-<div class="intent__grid">
-<a class="intent__item rv" href="tel:{BIZ['phone_e164']}" data-loc="intent_no_heat" data-phone="href">
-<span>No heat</span><strong>Call now</strong><small>Priority scheduling</small></a>
-<a class="intent__item rv" href="tel:{BIZ['phone_e164']}" data-loc="intent_no_cool" data-phone="href">
-<span>No cool</span><strong>Call now</strong><small>Fast triage by phone</small></a>
-<a class="intent__item rv" href="/services/furnace-installation/" data-track="intent_replace" data-loc="intent">
-<span>Old system</span><strong>Replacement</strong><small>Right-sized quote</small></a>
-<a class="intent__item rv" href="/services/ductwork-new-construction/" data-track="intent_new_build" data-loc="intent">
-<span>Build / remodel</span><strong>Ductwork</strong><small>Rough-in and sheet metal</small></a>
-</div>
-</div></section>
-
-<section class="section">
-<div class="wrap">
-<p class="eyebrow rv">What we do</p>
-<div class="phead__grid mb-l">
-<h2 style="margin:0" class="rv-mask"><span>Heating, cooling, and the ductwork in between.</span></h2>
-<p class="lede rv" style="margin:0">Residential and new construction across the valley. Repairs on
-every major brand, replacements sized to the house, and sheet metal built to fit.</p>
-</div>
-<div class="grid grid--3">{svc_cards}</div>
-</div>
-{T.details_strip([
-  ("detail-badge", "Close detail of a newly installed Goodman furnace cabinet"),
-  ("detail-condenser", "Condenser coil fins and fan guard on a new AC install"),
-  ("detail-seam", "Sheet metal seam and hanger detail on a duct trunk line"),
-  ("detail-head", "Ductless mini-split head vane detail"),
-])}
-</section>
-
-<section class="section pricing">
-<div class="wrap">
-<div class="phead__grid mb-l">
-<div>
-<p class="eyebrow rv">Pricing transparency</p>
-<h2 style="margin:0" class="rv-mask"><span>Know the entry cost before you call.</span></h2>
-</div>
-<p class="lede rv" style="margin:0">Controlled Climate keeps the first step clear without turning the site into a public price book. Repairs are still diagnosed, explained, and quoted before work begins.</p>
-</div>
-<div class="pricing__grid">
-<article class="pricecard rv">
-<div class="pricecard__top"><span>Standard service</span><small>24/7 availability</small></div>
-<dl>
-<div><dt>Dispatch &amp; service call</dt><dd>$99</dd></div>
-<div><dt>Diagnostic</dt><dd>$145</dd></div>
-</dl>
-</article>
-<article class="pricecard pricecard--emergency rv">
-<div class="pricecard__top"><span>Emergency / after-hours</span><small>Urgent calls</small></div>
-<dl>
-<div><dt>Emergency dispatch &amp; service call</dt><dd>$199</dd></div>
-<div><dt>Emergency diagnostic</dt><dd>$245</dd></div>
-</dl>
-</article>
-<article class="support rv">
-<div class="support__head">
-<p class="eyebrow">Who we support</p>
-<h3>Community discounts</h3>
-<p>Available to qualifying customers as a thank-you for service and support in the Salt Lake community.</p>
-</div>
-<ul>{discount_html}</ul>
-</article>
-</div>
-<p class="pricing__note rv">These are initial dispatch, service-call, and diagnostic charges. Any repair, parts, equipment, or additional labor is quoted separately and approved before work begins. Discounts apply to qualifying service work and cannot be combined with other offers.</p>
-</div>
-</section>
-
-{T.thermal_scrub()}
-
-<section class="section section--ink section--process" id="cc-process">
-<div class="wrap">
-<p class="eyebrow rv">What happens when you call</p>
-<h2 class="mb-m rv-mask" style="max-width:18ch"><span>No mystery pricing, no runaround.</span></h2>
-<div class="steps">{step_html}</div>
-</div></section>
-
-<section class="section section--tight"><div class="wrap">
-<div class="phead__grid" style="align-items:center">
-<div>
-<p class="eyebrow rv">Who stands behind it</p>
-<h2 style="max-width:16ch" class="rv-mask"><span>Owner-led. Technician accountable.</span></h2>
-<p class="lede mt-s">Controlled Climate is owner-led and built around accountable field work.
-Whether Andrew or a trained technician is on the call, the standard is the same: explain
-what we found, price it clearly, and stand behind the work.</p>
-<p style="margin-top:22px;font-size:1.05rem;color:var(--ink);border-left:3px solid var(--ember);padding-left:18px">
-&ldquo;If a repair can get you through the season, we&rsquo;ll tell you that before talking replacement.&rdquo;
-<span style="display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:0;text-transform:uppercase;color:var(--steel);margin-top:10px">
-Controlled Climate standard</span></p>
-<p class="mt-m"><a class="btn btn--ghost" href="/about/">More about the shop</a></p>
-</div>
-<div class="banner reveal-img rv--scale rv">{T.picture('furnace-service', 'Controlled Climate service work on a Salt Lake Valley furnace and water heater', "(max-width: 860px) 100vw, 40vw")}</div>
-</div></div></section>
-
-<section class="section section--haze">
-<div class="wrap">
-<p class="eyebrow rv">Recent work</p>
-<div class="phead__grid mb-l">
-<h2 style="margin:0" class="rv-mask"><span>Actual jobs, actual photos.</span></h2>
-<p class="lede" style="margin:0">Every photo below is our own work in the Salt Lake Valley.
-No stock images of somebody else's install.</p>
-</div>
-<div class="grid grid--3">{shots}</div>
-</div></section>
-
-<section class="section">
-<div class="wrap">
-<p class="eyebrow rv" id="cc-reviews">Reviews</p>
-<div class="phead__grid mb-l">
-<h2 style="margin:0" class="rv-mask"><span>{BIZ['rating']} stars across {BIZ['review_count']} Google reviews.</span></h2>
-<p class="lede" style="margin:0">The pattern is simple:
-show up, explain the diagnosis, and do not oversell the fix.</p>
-</div>
-{flag}
-<div class="grid grid--3">{revs}</div>
-<p class="mt-m"><a class="btn btn--ghost" href="/reviews/">Read more reviews</a></p>
-</div></section>
-
-{T.bleed_band("band-rough-in",
-  "New construction duct rough-in coordinated with framing before drywall",
-  "New construction",
-  "The ductwork goes in before anyone can see it.",
-  "That is exactly why it gets done properly. Trunk lines, takeoffs, gas piping and "
-  "equipment set and sealed at the framing stage &mdash; laid out so it passes inspection "
-  "the first time and moves air the way the drawings said it would.")}
-
-<section class="section section--haze" id="cc-areas">
-<div class="wrap">
-<p class="eyebrow rv">Service area</p>
-<h2 class="mb-m rv-mask"><span>Based in {BIZ['city']}. Working across the valley.</span></h2>
-<ul class="chips mb-m">{area_chips}</ul>
-<p style="color:var(--steel);font-size:.94rem;margin-bottom:12px">Also serving:</p>
-<ul class="chips">{area_extra}</ul>
-</div></section>
-
-{T.faq_block(HOME_FAQS)}
-<div id="cc-contact">{T.cta_band()}</div>
+{home_v2.sections()}
 """
 
     write("", T.page(
@@ -388,8 +248,8 @@ def build_services_hub():
 <p class="lede mt-s">Residential heating and cooling across Salt Lake County, plus new
 construction ductwork and custom sheet metal. Repairs on every major brand.</p>
 </div></section>
-<section class="section section--tight"><div class="wrap">
-<div class="grid grid--3">{cards}</div>
+<section class="section x-services"><div class="x-wrap">
+{home_v2.service_list()}
 </div></section>
 {T.cta_band()}"""
     write("services", T.page(
@@ -495,11 +355,11 @@ this list, you're in our normal service radius — no travel surcharge.</p>
     ), priority="0.8")
 
 
-AREA_PHOTOS = ["furnace-install", "ac-install", "ductwork-trunk", "mini-split-indoor",
+AREA_PHOTOS = ["furnace-unit", "ac-condenser", "ductwork-trunk", "mini-split-indoor",
                "furnace-service", "ductwork-rough-in", "mini-split-outdoor"]
 AREA_ALTS = {
-    "furnace-install": "Newly installed gas furnace with custom sheet metal transition",
-    "ac-install": "Air conditioning condenser set level on a new pad",
+    "furnace-unit": "Newly installed gas furnace with custom sheet metal transition",
+    "ac-condenser": "Air conditioning condenser set level on a new pad",
     "ductwork-trunk": "Custom sheet metal trunk line and takeoffs",
     "mini-split-indoor": "Ductless mini-split head mounted in a finished room",
     "furnace-service": "Furnace and water heater during a service call",

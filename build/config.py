@@ -192,7 +192,7 @@ SERVICES = [
         "h1": "Furnace replacement & installation",
         "lede": "A furnace that's too big is worse than one that's too small. We size the "
                 "system to the house, not to the label on the old one.",
-        "photo": "furnace-install",
+        "photo": "furnace-unit",
         "photo_alt": "New Goodman gas furnace installed in a Salt Lake Valley basement",
         "body": [
             ("Sizing comes before pricing",
@@ -235,7 +235,7 @@ SERVICES = [
         "h1": "Air conditioning repair",
         "lede": "Blowing warm air is a symptom, not a diagnosis. There are about six "
                 "things that cause it and they cost wildly different amounts to fix.",
-        "photo": "ac-install",
+        "photo": "ac-condenser",
         "photo_alt": "Goodman air conditioning condenser on a pad outside a Utah home",
         "body": [
             ("The diagnosis actually matters",
@@ -278,7 +278,7 @@ SERVICES = [
         "h1": "AC replacement & installation",
         "lede": "Two identical air conditioners can perform very differently. The "
                 "difference is often the install.",
-        "photo": "ac-install",
+        "photo": "ac-condenser",
         "photo_alt": "New Goodman condenser set on a level pad with copper line set",
         "body": [
             ("Matched systems, not mixed parts",
@@ -760,9 +760,9 @@ ALSO_SERVED = [
 GALLERY = [
     ("ductwork-trunk", "Custom sheet metal trunk line and takeoffs, new construction rough-in",
      "Ductwork", "Salt Lake Valley"),
-    ("furnace-install", "New Goodman gas furnace installed with custom sheet metal transition",
+    ("furnace-unit", "New Goodman gas furnace installed with custom sheet metal transition",
      "Furnace replacement", "Salt Lake County"),
-    ("ac-install", "Goodman condenser set level on a new pad with insulated line set",
+    ("ac-condenser", "Goodman condenser set level on a new pad with insulated line set",
      "AC installation", "Salt Lake County"),
     ("mini-split-indoor", "LG ductless mini-split head mounted in a finished room",
      "Mini-split", "Salt Lake City"),

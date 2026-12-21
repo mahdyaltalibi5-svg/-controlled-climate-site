@@ -17,8 +17,8 @@ OUT = "/home/claude/work/cc/src/assets/img"
 PHOTOS = [
     ("IMG_6180.jpg", "ductwork-trunk", "card"),
     ("IMG_5516.jpg", "ductwork-rough-in", "card"),
-    ("IMG_6870.jpeg", "furnace-install", "card"),
-    ("IMG_6869.jpeg", "ac-install", "card"),
+    ("IMG_6870.jpeg", "ac-condenser", "card"),
+    ("IMG_6869.jpeg", "furnace-unit", "card"),
     ("IMG_6215.jpg", "mini-split-indoor", "card"),
     ("IMG_6216.jpg", "mini-split-outdoor", "card"),
     ("IMG_6865.jpg", "furnace-service", "card"),

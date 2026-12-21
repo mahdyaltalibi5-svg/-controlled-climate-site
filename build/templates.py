@@ -421,7 +421,7 @@ def thermal_scrub():
     return f"""<section class="scrub" data-scrub data-cold='{cold}' data-hot='{hot}'>
 <div class="scrub__bg">
 <img class="is-cold" src="/assets/img/mini-split-outdoor-1400.jpg" alt="" loading="lazy" decoding="async" width="1400" height="1050">
-<img class="is-hot" src="/assets/img/furnace-install-1400.jpg" alt="" loading="lazy" decoding="async" width="1400" height="1050">
+<img class="is-hot" src="/assets/img/furnace-unit-1400.jpg" alt="" loading="lazy" decoding="async" width="1400" height="1050">
 </div>
 <div class="scrub__wash"></div>
 <div class="wrap scrub__in">
@@ -563,7 +563,7 @@ def page(*, path, title, description, body, schema=None, og_image="og-card.jpg",
 <link rel="stylesheet" href="/assets/css/inspection.css?v={ASSET_VERSION}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 {pre}
 <link rel="stylesheet" href="/assets/css/site.css?v={ASSET_VERSION}">
 <link rel="stylesheet" href="/assets/css/premium.css?v={ASSET_VERSION}">
@@ -575,13 +575,15 @@ def page(*, path, title, description, body, schema=None, og_image="og-card.jpg",
 <link rel="stylesheet" href="/assets/css/architecture.css?v={ASSET_VERSION}">
 <link rel="stylesheet" href="/assets/css/travel-scroll.css?v={ASSET_VERSION}">
 <link rel="stylesheet" href="/assets/css/elevate.css?v={ASSET_VERSION}">
+<link rel="stylesheet" href="/assets/css/v2.css?v={ASSET_VERSION}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 {analytics_head()}
 {site_config_js()}
 {ld(*(schema or []))}
 </head>
-<body class="{'page--home' if path.strip('/') == '' else 'page--inner'}">
+<body class="v2 {'page--home' if path.strip('/') == '' else 'page--inner'}">
+<script>document.documentElement.classList.add('x-js')</script>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 {header(_active_for(path))}
@@ -598,6 +600,7 @@ def page(*, path, title, description, body, schema=None, og_image="og-card.jpg",
 <script src="/assets/js/experience.js?v={ASSET_VERSION}" defer></script>
 <script src="/assets/js/travel-scroll.js?v={ASSET_VERSION}" defer></script>
 <script src="/assets/js/call-float.js?v={ASSET_VERSION}" defer></script>
+<script src="/assets/js/v2.js?v={ASSET_VERSION}" defer></script>
 
 </body>
 </html>"""
