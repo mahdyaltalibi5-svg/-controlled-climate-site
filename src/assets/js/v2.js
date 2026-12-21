@@ -48,3 +48,70 @@
     list.addEventListener('pointerleave', () => peek.classList.remove('is-on'));
   }
 })();
+
+/* v2.1: word-by-word headline reveals, stat count-up, quiet sticky bar near the end */
+(() => {
+  'use strict';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+
+  // split headings into masked words, keeping <em>/<br>
+  const split = el => {
+    let i = 0;
+    const walk = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const parts = n.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          parts.forEach(p => {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const w = document.createElement('span'); w.className = 'x-w';
+            const inner = document.createElement('span'); inner.textContent = p;
+            inner.style.setProperty('--i', i++);
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') {
+          walk(n);
+        }
+      });
+    };
+    walk(el);
+    el.classList.add('x-split');
+  };
+  const heads = document.querySelectorAll('.x-h2, .x-final__t, .page--inner .phead h1');
+  heads.forEach(split);
+  const hio = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('is-split-in'); hio.unobserve(e.target); }
+  }), { threshold: 0.2 });
+  heads.forEach(h => hio.observe(h));
+
+  // count-up stats
+  const nums = document.querySelectorAll('.x-stat strong, .x-rating__num');
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    cio.unobserve(e.target);
+    const el = e.target, raw = el.textContent.trim();
+    const m = raw.match(/^(\$?)(\d+(?:\.\d+)?)$/);
+    if (!m) return;
+    const pre = m[1], end = parseFloat(m[2]), dec = (m[2].split('.')[1] || '').length;
+    const t0 = performance.now(), dur = 1400;
+    const tick = now => {
+      const k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - k, 4);
+      el.textContent = pre + (end * ease).toFixed(dec);
+      if (k < 1) requestAnimationFrame(tick); else el.textContent = raw;
+    };
+    requestAnimationFrame(tick);
+  }), { threshold: 0.6 });
+  nums.forEach(n => cio.observe(n));
+
+  // the floating call bar steps aside when the big phone CTA or footer is on screen
+  const ends = document.querySelectorAll('.x-final, .ftr');
+  const seen = new Set();
+  const eio = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    document.body.classList.toggle('x-quiet-bar', seen.size > 0);
+  }, { threshold: 0.15 });
+  ends.forEach(el => eio.observe(el));
+})();

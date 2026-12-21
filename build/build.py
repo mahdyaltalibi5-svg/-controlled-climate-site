@@ -423,10 +423,10 @@ January or the AC quit in July, call rather than filling out the form — you'll
 </div>
 </div></div></section>
 
-<section class="section section--haze section--tight"><div class="wrap">
-<p class="eyebrow rv">Services in {loc['name']}</p>
-<h2 class="mb-l rv-mask"><span>What we handle here</span></h2>
-<div class="grid grid--3">{svc_cards}</div>
+<section class="section x-services x-paper"><div class="x-wrap">
+<div class="x-head"><p class="x-kicker x-rv">Services in {loc['name']}</p>
+<h2 class="x-h2 x-rv">What we handle <em>here.</em></h2></div>
+{home_v2.service_list()}
 </div></section>
 
 {T.faq_block(faqs, f"{loc['name']} — common questions")}
@@ -435,7 +435,7 @@ January or the AC quit in July, call rather than filling out the form — you'll
 <p class="eyebrow">Nearby</p>
 <ul class="chips">{near_chips}</ul>
 </div></section>
-{T.cta_band(f"Need HVAC service in {loc['name']}?",
+{T.cta_band(f"HVAC help in <em>{loc['name']}.</em>",
             "Call and talk to someone who works on these systems. No-heat and no-cool calls get priority scheduling.")}"""
 
     write(path, T.page(
@@ -480,7 +480,7 @@ Climate is built around those three promises on every repair, replacement, and r
 <div class="grid grid--2">{revs}</div>
 <p class="mt-l">{gplink}</p>
 </div></section>
-{T.cta_band("Want to be the next one?",
+{T.cta_band("Want to be the <em>next one?</em>",
             "Call and we'll get you on the schedule. No-heat and no-cool calls get priority scheduling.")}"""
     write("reviews", T.page(
         path="reviews",

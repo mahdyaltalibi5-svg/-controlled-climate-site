@@ -347,6 +347,7 @@ def footer():
 <li><a href="/sitemap/">Site map</a></li>
 {'<li><a href="' + BIZ['facebook'] + '" rel="noopener">Facebook</a></li>' if BIZ['facebook'] else ''}</ul></div>
 </div>
+<div class="x-wordmark" aria-hidden="true">Controlled <em>Climate</em></div>
 <div class="ftr__legal">
 <span>&copy; {2026} {BIZ['name']}. {BIZ['city']}, Utah.</span>
 <span>Licensed &amp; insured HVAC contractor{(' &middot; Lic. ' + BIZ['license']) if BIZ['license'] else ''}</span>
@@ -492,12 +493,23 @@ def lead_form(name="quote", heading="Request service", sub=None, service_default
 </form>"""
 
 
-def cta_band(title="Need it fixed soon?",
+COMFORT_IMG = ("https://d8j0ntlcm91z4.cloudfront.net/user_3Hv0eSSe1UKKaX8lO1KL1shZHyq/"
+               "hf_20261029_225755_9742b8d5-03b1-4bbc-a5d7-30b2d2afa93a.png")
+
+
+def cta_band(title="Need it fixed <em>soon?</em>",
              copy="Call and talk to someone who works on these systems, not a call center. No-heat and no-cool calls get priority scheduling across the Salt Lake Valley."):
-    return f"""<section class="band"><div class="wrap band__in">
-<div><h2 class="rv-mask"><span>{title}</span></h2><p class="rv">{copy}</p></div>
-<div class="band__actions">{call_btn('band', 'btn btn--call')}
-<a class="btn btn--onink-ghost" href="/contact/" data-track="book_click" data-loc="band">Request a time</a></div>
+    arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    return f"""<section class="x-final x-final--inner">
+<img class="x-final__bg" src="{COMFORT_IMG}" alt="" loading="lazy" decoding="async">
+<div class="x-final__shade"></div>
+<div class="x-wrap x-final__in">
+<p class="x-kicker x-rv">Open 24/7</p>
+<h2 class="x-final__t x-rv">{title}</h2>
+<p class="x-final__d x-rv">{copy}</p>
+<a class="x-final__phone x-rv" href="tel:{TEL}" data-loc="band" data-phone="href"><span data-phone="display">{PHONE}</span>{arrow}</a>
+<div class="x-final__alt x-rv"><a href="/contact/" data-track="book_click" data-loc="band">Request a time</a>
+<a href="sms:{TEL}" data-loc="band">Text us a photo</a></div>
 </div></section>"""
 
 
